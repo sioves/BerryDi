@@ -1,0 +1,41 @@
+---
+title: "BerryDi project"
+author: "Signe Kaas Ovesen"
+format: html
+editor: visual
+---
+
+```{r setup}
+library(tidyverse)
+library(pwr)
+```
+
+# Power calculation
+
+**H₀:** *There is no difference in the mean change in HbA1c between the intervention and control groups.*
+
+**H₁:** *There is a difference in the mean change in HbA1c between the intervention and control groups, in either direction.*
+
+```         
+### delta = 3 #forventet ændring af HbA1c i mmol/mol
+### SD = 5 #forventet standardafvigelse
+### Cohen's d = delta / sd
+### Power = 0.80
+### Test type: Two-sample, two-sided t-test
+```
+
+```{r}
+p80 <- pwr.t.test(d = 3/5, sig.level = 0.05, power = 0.80,
+                  type = "two.sample", alternative = "two.sided")
+plot(p80)
+
+```
+
+```{r}
+dropout <- 0.25
+n_calculated <- ceiling(p80$n)
+n_adjusted <- ceiling(n_calculated / (1 - dropout))
+cat("Sample size per group without dropout adjustment:", n_calculated, "\n")
+cat("Sample size per group with 25% dropout adjustment:", n_adjusted, "\n")
+
+```
