@@ -1,5 +1,5 @@
 ---
-title: "BerryDi project"
+title: "DiaBerry project"
 author: "Signe Kaas Ovesen"
 format: html
 editor: visual
@@ -8,6 +8,7 @@ editor: visual
 ```{r setup}
 library(tidyverse)
 library(pwr)
+library(ggplot2)
 ```
 
 # Power calculation
@@ -30,6 +31,10 @@ p80 <- pwr.t.test(d = 3/5, sig.level = 0.05, power = 0.80,
 plot(p80)
 
 ```
+
+### Power calculation adjusted for expected drop-out:
+
+Expected drop out rate: 25%
 
 ```{r}
 dropout <- 0.25
